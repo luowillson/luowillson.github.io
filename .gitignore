@@ -1,0 +1,5 @@
+# Claude Code local settings (preview server config, etc.)
+.claude/
+
+# macOS Finder metadata
+.DS_Store

@@ -1,813 +1,758 @@
+/* ==========================================================================
+   帆 · Willson Luo
+   One page, one voyage: the page runs from day (top) through sunset into
+   night (contact). main.js moves the header's little boat along the
+   horizon and shifts the header from day to night as you scroll.
+   ========================================================================== */
+
 :root {
-    --transition: 0.3s ease-in-out;
+    --paper: #F4EFE4;
+    --ink: #1C1B19;
+    --ink-muted: #4A453D;
+    --rule: rgba(28, 27, 25, 0.18);
+    --seal: #B5341F;
+    --cream: #EDE6D6;
+    --cream-muted: #C9CDDB;
+    --rule-dark: rgba(237, 230, 214, 0.2);
+    --accent-day: #8E2716;
+    --accent-night: #F0A08A;
+    --night: #121A30;
+
+    --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+    --brush: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", serif;
+
+    --header-h: 92px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    background: var(--night);
 }
 
 body {
-    font-family: "DM Serif Text", serif;
-    font-weight: 400;
-    font-style: normal;
-    background-color: var(--lightest);
-    color: black;
-    margin: 0px;
-    padding:0;
-    height:100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
-.content{
-    text-align: center;
-}
-.content h1{
-    margin:0;
-    padding: 0;
-    font-size: 2rem;
-    font-family: "DM Serif Text", serif;
-}
-
-.content p{
-    font-style: italic;
-    margin: 0;
-    padding: 0;
-    margin-bottom: 1rem;
-    font-family: "DM Serif Text", serif;
-}
-
-.content a{
-    color: black;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: transform 0.3s ease, text-decoration-color 0.3s ease; /* Add transition for transform */
-    display: inline-block;
-    font-family: "DM Serif Text", serif;
-}
-
-
-.scale:hover{
-    transform: scale3d(1.10, 1.10, 1); /* Correct way to apply scaling */
-    backface-visibility: hidden;
-    will-change: transform;
-   }
-
-.about {
-    width: 40vw;
-    text-align: justify;
-}
-
-.about p {
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-    margin-top: 0;
-}
-
-@media (max-width: 768px) {
-    .about {
-        width: 80vw; /* Reduce spacing on smaller screens */
-    }
-}
-
-.about h1{
-    text-align: center;
-    margin: 0 0 0.3rem 0;
-    font-family: "DM Serif Text", serif;
-}
-
-.contact h1{
-    text-align: center;
-    margin: 0;
-}
-
-.contact p {
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-}
-
-.links{
-    display: flex;
-    justify-content: center;
-    align-items: center; /* Center links horizontally */
-    gap: 5vw;
-    margin-top: 1rem;
-}
-
-.links a {
-    color: black;
-    font-size: 1rem;
-    text-decoration: none;
-    display: inline-block; /* Required for scaling */
-    position: relative;
-    transition: transform 0.3s ease, text-decoration-color 0.3s ease;
-    font-family: "DM Serif Text", serif;
-}
-
-.scale::before {
-    content: ""; /* Create a pseudo-element */
-    position: absolute; /* Position it absolutely inside the link */
-    bottom: 0; /* Align it to the bottom of the link */
-    left: 0; /* Align it to the left of the link */
-    width: 0%; /* Start with a width of 0 */
-    height: 2px; /* Thickness of the underline */
-    background-color: rgb(246, 86, 147); /* Color of the underline */
-    transition: width 0.3s ease; /* Slide-in effect */
-}
-
-.scale:hover::before {
-    width: 100%; /* Expand the width to 100% when hovering */
-}
-
-.underline::before {
-    content: ""; /* Create a pseudo-element */
-    position: absolute; /* Position it absolutely inside the link */
-    bottom: 0; /* Align it to the bottom of the link */
-    left: 0; /* Align it to the left of the link */
-    width: 0%; /* Start with a width of 0 */
-    height: 2px; /* Thickness of the underline */
-    background-color: rgb(246, 86, 147); /* Color of the underline */
-    transition: width 0.3s ease; /* Slide-in effect */
-}
-
-.underline:hover::before {
-    width: 100%;
-}
-
-
-.notes {
-    position: absolute;
-    top: 2rem;
-    left: 50%;
-    transform: translate3d(-50%, 0, 0);
-    width: 800px;
-    max-width: 90vw;
-    padding-bottom: 4rem;
-}
-
-.notes h1 {
-    margin: 0 0 1.5rem 0;
-    font-size: 2rem;
-    color: black;
-    font-family: "DM Serif Text", serif;
-}
-
-.notes-section {
-    margin-bottom: 2rem;
-}
-
-.notes-section:last-child {
-    margin-bottom: 0;
-}
-
-.section-title {
-    font-size: 1.5rem;
-    color: black;
-    margin: 0 0 0.5rem 0;
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid #e0e0e0;
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 500;
-}
-
-.section-content .grid-container:first-child {
-    margin-top: 0;
-}
-
-.section-content .notes-link:last-child .grid-container {
-    margin-bottom: 0;
-}
-
-.notes p {
-    margin: 0;
-    font-size: 1.15rem;
-    color: rgb(99, 99, 99);
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-}
-
-.notes-link {
-    text-decoration: none;
+a {
     color: inherit;
-    display: block;
-    cursor: pointer;
 }
 
-.notes-link .grid-container {
-    will-change: transform;
-    backface-visibility: hidden;
+::selection {
+    background: var(--seal);
+    color: var(--paper);
 }
 
-.notes-link span {
-    color: black;
-    font-size: 1rem;
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }
 
-.grid-container {
-    display: grid;
-    grid-template-columns: 4fr 1fr;
-    gap: 15px;
-    margin-bottom: 0.5rem;
-    padding: 0.75rem 1rem;
-    background: white;
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05),
-                0 1px 2px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+.container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 40px;
 }
 
-.grid-container:hover {
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1),
-                0 6px 6px rgba(0, 0, 0, 0.1);
-    transform: translate3d(0, -3px, 0);
+/* --------------------------------------------------------------------------
+   Header: seal, section links, and the progress boat
+   -------------------------------------------------------------------------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 239, 228, 0.94);
+    color: var(--ink);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 }
 
-.center {
-    padding: 0.25rem;
-}
-
-.center b {
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 600;
-}
-
-.center span {
-    font-size: 1rem;
-    color: black;
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-}
-
-.right {
-    text-align: right;
-    padding: 0.25rem;
-    color: rgb(99, 99, 99);
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-}
-
-.notes b{
-    color: rgb(99, 99, 99);
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 600;
-}
-
-.navbar {
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
+.header-bar {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
-}
-
-.navbar-text-link {
-    color: black;
-    font-size: 1.1rem;
-    text-decoration: none;
-    position: relative;
-    transition: transform 0.3s ease;
-    font-family: "DM Serif Text", serif;
-}
-
-.navbar-img-link img {
-    height: 40px;
-    vertical-align: middle;
-}
-
-.booklist h1{
-    text-align: center;
-    font-family: "DM Serif Text", serif;
-}
-
-.projects {
-    position: absolute;
-    top: 2rem;
-    left: 50%;
-    transform: translate3d(-50%, 0, 0);
-    width: 600px;
-    max-width: 90vw;
-    padding-bottom: 4rem;
-}
-
-.projects h1 {
-    margin: 0 0 1.5rem 0;
-    font-size: 2rem;
-    color: black;
-    font-family: "DM Serif Text", serif;
-}
-
-.projects-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.project-link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-}
-
-.project-box {
-    background: white;
-    border: 1px solid #e0e0e0;
-    padding: 1.5rem;
-    transition: all 0.3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05),
-                0 1px 2px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-}
-
-.project-box:hover,
-.project-link:hover .project-box {
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1),
-                0 6px 6px rgba(0, 0, 0, 0.1);
-    transform: translate3d(0, -3px, 0);
-    backface-visibility: hidden;
-    will-change: transform;
-}
-
-.project-header {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 6px 28px;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 14px 40px 6px;
 }
 
-.project-name {
-    margin: 0;
-    font-size: 1.3rem;
-    color: black;
-    flex: 1;
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 500;
-}
-
-.project-date {
-    font-size: 0.9rem;
-    color: rgb(99, 99, 99);
-    font-style: italic;
-    white-space: nowrap;
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-}
-
-.project-description {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #444;
-    text-align: justify;
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-}
-
-/* Mobile Responsive Design */
-@media (max-width: 768px) {
-    /* Body adjustments for mobile */
-    body {
-        height: 100vh;
-        min-height: 100vh;
-        padding: 0 1rem;
-        align-items: center;
-        justify-content: center;
-        padding-top: 0;
-        overflow: hidden;
-    }
-
-    /* Main content typography for mobile - match desktop exactly */
-    .content {
-        max-height: 80vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-    
-    .content h1 {
-        font-size: 1.4rem;
-        margin: 0;
-        padding: 0;
-    }
-    
-    .content p {
-        font-size: 0.85rem;
-        font-style: italic;
-        margin: 0;
-        padding: 0;
-        margin-bottom: 1rem;
-    }
-    
-    .content a {
-        font-size: 0.85rem;
-        color: black;
-        text-decoration: none;
-        display: block;
-        transition: transform 0.3s ease, text-decoration-color 0.3s ease;
-        line-height: 1.4;
-        margin: 0;
-        padding: 0;
-    }
-    
-    /* Hide br tags and use block display for tight stacking */
-    .content br {
-        display: none;
-    }
-
-    /* About page mobile adjustments */
-    .about {
-        width: 90vw;
-        padding-top: 1rem;
-    }
-    
-    .about h1 {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-    }
-    
-    .about p {
-        font-size: 0.9rem;
-        line-height: 1.5;
-        margin-bottom: 0.75rem;
-    }
-
-    /* Links mobile layout */
-    .links {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 0.5rem 1rem;
-        margin-top: 0.75rem;
-        justify-content: center;
-    }
-    
-    .links a {
-        font-size: 0.9rem;
-        padding: 0.25rem 0;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.3rem;
-        white-space: nowrap;
-    }
-
-    /* Contact page mobile adjustments */
-    .contact {
-        width: 90vw;
-        text-align: center;
-        padding-top: 1rem;
-    }
-    
-    .contact h1 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-    }
-
-    /* Navbar mobile adjustments */
-    .navbar {
-        position: fixed;
-        top: 1rem;
-        left: 1rem;
-        z-index: 100;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(10px);
-        padding: 0.5rem;
-        border-radius: 8px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-    
-    .navbar-img-link img {
-        height: 30px;
-    }
-    
-    .navbar-text-link {
-        font-size: 0.9rem;
-    }
-
-    /* Notes mobile adjustments */
-    .notes {
-        position: static;
-        transform: none;
-        width: 95vw;
-        max-width: none;
-        padding: 1rem 0 4rem 0;
-        margin: 0 auto;
-    }
-    
-    .notes h1 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-    }
-    
-    .section-title {
-        font-size: 1.2rem;
-    }
-    
-    .grid-container {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-        padding: 1rem;
-    }
-    
-    .right {
-        text-align: left;
-        margin-top: 0.25rem;
-    }
-
-    /* Projects mobile adjustments */
-    .projects {
-        position: static;
-        transform: none;
-        width: 95vw;
-        max-width: none;
-        padding: 1rem 0 4rem 0;
-        margin: 0 auto;
-    }
-    
-    .projects h1 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-    }
-    
-    .project-box {
-        padding: 1rem;
-    }
-    
-    .project-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-    }
-    
-    .project-name {
-        font-size: 1.1rem;
-    }
-    
-    .project-date {
-        align-self: flex-start;
-        margin-top: 0.25rem;
-    }
-    
-    .project-description {
-        font-size: 0.9rem;
-        text-align: left;
-    }
-
-    /* Footer mobile adjustments */
-    footer {
-        position: fixed;
-        bottom: 0.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: auto;
-        margin: 0;
-        padding: 0;
-        text-align: center;
-        z-index: 10;
-    }
-
-    /* Blog and Booklist mobile adjustments */
-    .blog, .booklist {
-        width: 90vw;
-        margin: 0 auto;
-        padding-top: 1rem;
-        text-align: center;
-    }
-    
-    .blog h1, .booklist h1 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-    }
-    
-    .blog p1, .booklist p1 {
-        font-size: 1rem;
-        font-style: italic;
-    }
-
-    /* Photos Gallery mobile adjustments */
-    .photos-container {
-        position: relative;
-        transform: none;
-        width: 95vw;
-        max-width: none;
-        padding: 5rem 0 2rem 0;
-        margin: 0 auto;
-    }
-    
-    .photos-container h1 {
-        font-size: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-    
-    .photo-gallery {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-    
-    .photo-item img {
-        height: 250px;
-    }
-    
-    .photo-caption {
-        font-size: 0.9rem;
-        padding: 0.75rem;
-    }
-    
-    .lightbox-close {
-        top: 1rem;
-        right: 1.5rem;
-        font-size: 2.5rem;
-    }
-    
-    .lightbox-content {
-        max-width: 95%;
-        max-height: 70%;
-    }
-    
-    .lightbox-caption {
-        font-size: 0.95rem;
-        padding: 0.75rem 1rem;
-        max-width: 90%;
-    }
-    
-    .lightbox-prev,
-    .lightbox-next {
-        width: 30px;
-        height: 30px;
-        padding: 0.5rem;
-    }
-    
-    .lightbox-prev::before,
-    .lightbox-next::before {
-        width: 20px;
-        height: 20px;
-    }
-    
-    .lightbox-prev {
-        left: 1rem;
-    }
-    
-    .lightbox-next {
-        right: 1rem;
-    }
-
-    /* Touch-friendly hover effects */
-    .scale:hover {
-        transform: none;
-    }
-    
-    .scale:active {
-        transform: scale(0.98);
-    }
-    
-    /* Completely disable hover underlines on mobile and use only active state */
-    .scale:hover::before,
-    .underline:hover::before {
-        width: 0% !important;
-    }
-    
-    .scale::before,
-    .underline::before {
-        width: 0% !important;
-        transition: none !important;
-    }
-    
-    /* Mobile underline animation - only on active/touch */
-    a.scale:active::before,
-    a.underline:active::before {
-        width: 100% !important;
-        transition: width 0.3s ease !important;
-    }
-    
-    /* Aggressively disable any stray pseudo-elements */
-    *:not(a)::before,
-    *:not(a)::after {
-        display: none !important;
-    }
-
-    .lightbox-prev::before,
-    .lightbox-next::before {
-        display: block !important;
-    }
-    
-    .grid-container:hover {
-        transform: none;
-    }
-    
-    .grid-container:active {
-        transform: scale(0.98);
-    }
-    
-    .project-box:hover {
-        transform: none;
-    }
-    
-    .project-box:active {
-        transform: scale(0.98);
-    }
-}
-
-/* Photos Gallery Styles */
-body:has(.photos-container) {
-    height: auto;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+.brand {
+    display: inline-flex;
     align-items: center;
-    justify-content: flex-start;
+    gap: 12px;
+    font-size: 21px;
+    line-height: 1;
+    text-decoration: none;
 }
 
-body:has(.photos-container) footer {
+.seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    background: var(--seal);
+    color: var(--paper);
+    font-family: var(--brush);
+    font-size: 33px;
+    line-height: 1;
+    transform: rotate(-3deg);
+    transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.brand:hover .seal {
+    transform: rotate(3deg) scale(1.05);
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 26px;
+    font-size: 17px;
+}
+
+.site-nav a {
     position: relative;
-    margin-top: auto;
+    display: inline-block;
+    padding: 8px 0;
+    text-decoration: none;
+}
+
+.nav-short {
+    display: none;
+}
+
+.theme-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-left: 18px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--seal);
+    transform: rotate(-15deg);
+}
+
+.theme-toggle svg {
+    width: 17px;
+    height: 17px;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="night"] .theme-toggle .icon-moon { display: none; }
+[data-theme="night"] .theme-toggle .icon-sun { display: block; }
+
+.site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a.is-current::after {
+    transform: scaleX(1);
+}
+
+.voyage {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.voyage-track {
+    position: relative;
+    height: 22px;
+    border-bottom: 1px solid currentColor;
+    border-bottom-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.voyage-boat {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 30px;
+    height: 20px;
+    transform: translateX(var(--voyage-x, 0px));
+    will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    /* Sized to the window so the About section peeks in below it. */
+    height: clamp(460px, calc(100vh - var(--header-h) - 56px), 680px);
+    height: clamp(460px, calc(100svh - var(--header-h) - 56px), 680px);
+}
+
+.hero-scene {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+}
+
+.hero { color: var(--ink); }
+.hero-stars, .lamp, .orb-ripple--night, .orb-glow { display: none; }
+.orb { fill: var(--seal); }
+.orb-ripple { opacity: 0.45; }
+.mount-base { fill: var(--paper); }
+.mount-far { opacity: 0.14; }
+.mount-near { opacity: 0.22; }
+
+.moon-lit { display: none; fill: #EDE3C8; }
+
+.drift {
+    animation: drift 9s ease-in-out infinite alternate;
+    /* Keeps the ink-texture filter from being redrawn on every frame. */
+    will-change: transform;
+}
+
+/* The boat rocks on the water; its reflection rocks the other way.
+   The pivot (the waterline under the hull) is set by main.js. */
+.rock {
+    transform-origin: var(--boat-pivot, 50% 70%);
+    animation:
+        drift 9s ease-in-out infinite alternate,
+        rock 5.4s ease-in-out infinite alternate;
+    will-change: transform, rotate;
+}
+
+.rock--reflect {
+    animation:
+        drift 9s ease-in-out infinite alternate,
+        rock-reflect 5.4s ease-in-out infinite alternate;
+}
+
+@keyframes rock {
+    from { rotate: -1.3deg; }
+    to { rotate: 1.3deg; }
+}
+
+@keyframes rock-reflect {
+    from { rotate: 1.3deg; }
+    to { rotate: -1.3deg; }
+}
+
+/* Water: ripples drift and stretch, the reflection shimmers. */
+.water {
+    will-change: transform;
+}
+
+.ripple,
+.orb-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.ripple--1 { animation: ripple 8s ease-in-out infinite alternate; }
+.ripple--2 { animation: ripple 11s ease-in-out -4s infinite alternate-reverse; }
+.ripple--3 { animation: ripple 9.5s ease-in-out -2s infinite alternate; }
+
+@keyframes ripple {
+    0% { transform: translateX(-10px) scaleX(0.85); opacity: 0.55; }
+    50% { opacity: 1; }
+    100% { transform: translateX(12px) scaleX(1.12); opacity: 0.45; }
+}
+
+.orb-ripple { animation: glint 3.4s ease-in-out infinite alternate; }
+.orb-ripple--night { animation-duration: 4.3s; animation-delay: -1.5s; }
+
+@keyframes glint {
+    from { transform: scaleX(0.8); }
+    to { transform: scaleX(1.15); }
+}
+
+@keyframes drift {
+    from { transform: translateX(-14px); }
+    to { transform: translateX(14px); }
+}
+
+.hero-text {
+    position: relative;
+    padding-top: clamp(48px, 10vh, 96px);
+}
+
+.hero h1 {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(48px, 6.4vw, 74px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+.tagline {
+    margin: 10px 0 0;
+    font-style: italic;
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.3;
+    color: var(--ink-muted);
+}
+
+.hero-fact {
+    margin: 18px 0 0;
+    font-size: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   Sections (bands of the day)
+   -------------------------------------------------------------------------- */
+
+.band--about { background: linear-gradient(#F4EFE4, #EFE6D7); }
+.band--experience { background: linear-gradient(#EFE6D7, #EEDCCB); }
+.band--projects { background: linear-gradient(#EEDCCB, #E8C7B2); --ink-muted: #4A3E35; }
+.band--photos { background: linear-gradient(#3E4566, #2E3554); }
+.band--notes { background: linear-gradient(#2E3554, #1E2540); }
+
+.dark {
+    color: var(--cream);
+    --ink-muted: var(--cream-muted);
+    --rule: var(--rule-dark);
+}
+
+.split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    padding-top: 64px;
+    padding-bottom: 88px;
+}
+
+.split--peek {
+    padding-top: 36px;
+}
+
+.split-body {
+    flex: 999 1 560px;
+    min-width: 0;
+}
+
+.label {
+    flex: 0 0 200px;
+    margin: 6px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.prose p {
+    margin: 0 0 18px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.prose p:last-child {
+    margin-bottom: 0;
+}
+
+/* Rows: experience, projects, notes */
+
+.rows {
+    border-top: 1px solid var(--rule);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    transition: padding-left 0.35s ease;
+}
+
+a.row:hover {
+    padding-left: 10px;
+}
+
+a.row:hover .row-name {
+    color: var(--accent-day);
+}
+
+.dark a.row:hover .row-name {
+    color: var(--accent-night);
+}
+
+.row-name {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.dark .row-name {
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.row-tag {
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+.row-date {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
+
+.row-desc {
+    grid-column: 1 / -1;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+/* Sunset band */
+
+.sunset {
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(#E8C7B2 0%, #C98F80 38%, #6E5F80 70%, #3E4566 100%);
+}
+
+.sunset .band-night { display: none; }
+
+.sunset svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Photography */
+
+.band--photos > .container {
+    padding-top: 56px;
+    padding-bottom: 88px;
+}
+
+.photos-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 48px;
+    margin-bottom: 28px;
+}
+
+.photos-head .label {
+    flex: none;
+    margin: 0;
+}
+
+.photos-camera {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink-muted);
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 190px;
+    gap: 12px;
+}
+
+.photo-item {
+    position: relative;
+    overflow: hidden;
+    background: #2A3150;
+    cursor: pointer;
+}
+
+.photo-item--feature {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.photo-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-item:hover img {
+    transform: scale(1.04);
+}
+
+.photo-caption {
+    display: none;
 }
 
 body.lightbox-open {
     overflow: hidden;
 }
 
-.photos-container {
-    position: relative;
-    top: 0;
-    left: 0;
-    transform: none;
-    width: 1200px;
-    max-width: 90vw;
-    padding-top: 6rem;
-    padding-bottom: 2rem;
-    margin: 0 auto;
-}
+/* Contact (night) */
 
-.photos-container h1 {
-    margin: 0 0 0.5rem 0;
-    font-size: 2rem;
-    color: black;
-    text-align: center;
-    font-family: "DM Serif Text", serif;
-}
-
-.camera-info {
-    margin: 0 0 2rem 0;
-    color: #aaa;
-    font-size: 0.875rem;
-    font-family: "Urbanist", sans-serif;
-    text-align: center;
-}
-
-.photo-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-    width: 100%;
-}
-
-.photo-item {
+.contact {
     position: relative;
     overflow: hidden;
-    background: white;
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05),
-                0 1px 2px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-    cursor: pointer;
+    /* Picks up where Notes ends, then settles into the night sky. */
+    background: linear-gradient(#1E2540, var(--night) 280px);
 }
 
-.photo-item:hover {
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15),
-                0 6px 6px rgba(0, 0, 0, 0.1);
-    transform: translate3d(0, -5px, 0);
-}
-
-.photo-item img {
+.night-sky {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 300px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
-    border-radius: 0;
+    height: 100%;
 }
 
-.photo-item:hover img {
-    transform: scale(1.05);
-}
-
-.photo-caption {
-    display: none;
-    padding: 1rem;
-    font-size: 0.95rem;
-    color: #444;
+.contact-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 560px;
+    padding-top: 96px;
+    padding-bottom: 32px;
     text-align: center;
-    background: white;
 }
+
+.contact-title {
+    margin: 0;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 1;
+}
+
+.contact-lede {
+    margin: 10px 0 20px;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink-muted);
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 40px;
+}
+
+.contact-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 19px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.contact-links a:hover {
+    color: var(--accent-night);
+}
+
+.contact-links a:hover::after {
+    transform: scaleX(1);
+}
+
+.contact-links svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.copyright {
+    margin: auto 0 0;
+    padding-top: 120px;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 160px;
+    }
+}
+
+@media (max-width: 700px) {
+    :root { --header-h: 112px; }
+
+    .container,
+    .header-bar,
+    .voyage {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .header-bar {
+        padding-top: 10px;
+        gap: 2px 20px;
+    }
+
+    .nav-long {
+        display: none;
+    }
+
+    /* Sun/moon button sits beside the name; the links take the next row. */
+    .theme-toggle {
+        order: 1;
+        margin-left: auto;
+    }
+
+    .site-nav {
+        order: 2;
+    }
+
+    .nav-short {
+        display: inline;
+    }
+
+    .site-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0 8px;
+        font-size: 15px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .site-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hero {
+        height: clamp(420px, calc(100svh - var(--header-h) - 64px), 620px);
+    }
+
+    .label {
+        flex-basis: 100%;
+    }
+
+    .split {
+        padding-top: 48px;
+        padding-bottom: 64px;
+    }
+
+    .split--peek {
+        padding-top: 28px;
+    }
+
+    .prose p {
+        font-size: 18px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .row-name,
+    .dark .row-name {
+        font-size: 19px;
+    }
+
+    .row-desc {
+        font-size: 16px;
+    }
+
+    .sunset {
+        height: 160px;
+    }
+
+    .photo-gallery {
+        grid-auto-rows: 130px;
+        gap: 8px;
+    }
+
+    .contact-title {
+        font-size: 42px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Lightbox (photography)
+   ========================================================================== */
 
 /* Lightbox Styles */
 .lightbox {
@@ -927,7 +872,7 @@ body.lightbox-open {
 }
 
 .lightbox-close:hover {
-    color: rgb(246, 86, 147);
+    color: #E07A5F;
 }
 
 .lightbox-prev,
@@ -983,12 +928,12 @@ body.lightbox-open {
 .lightbox-prev:hover,
 .lightbox-next:hover {
     background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(246, 86, 147, 0.75);
+    border-color: rgba(224, 122, 95, 0.8);
 }
 
 .lightbox-prev:hover::before,
 .lightbox-next:hover::before {
-    border-color: rgb(246, 86, 147);
+    border-color: #E07A5F;
 }
 
 .lightbox-prev {
@@ -1022,7 +967,7 @@ body.lightbox-open {
     font-size: 1.1rem;
     max-width: 80%;
     margin-top: 1rem;
-    font-family: 'Urbanist', sans-serif;
+    font-family: var(--serif);
     font-weight: 400;
     opacity: 0;
     transform: translate3d(0, 10px, 0);
@@ -1099,53 +1044,65 @@ body.lightbox-open {
     }
 }
 
-.blog {
-    text-align: center;
+
+/* --------------------------------------------------------------------------
+   Night voyage: the same page under a night sky
+   -------------------------------------------------------------------------- */
+
+[data-theme="night"] {
+    --paper: #1A2138;
+    --ink: #EDE6D6;
+    --ink-muted: #B9BDCC;
+    --rule: rgba(237, 230, 214, 0.18);
+    --accent-day: #F0A08A;
+    color-scheme: dark;
 }
 
-.blog h1{
-    text-align: center;
-    font-family: "DM Serif Text", serif;
+[data-theme="night"] body { background: #1A2138; }
+
+[data-theme="night"] .site-header { background: rgba(26, 33, 56, 0.94); }
+
+[data-theme="night"] .hero {
+    background: radial-gradient(ellipse 70% 60% at 76% 42%, #27305A 0%, transparent 70%), #1A2138;
+}
+[data-theme="night"] .hero-stars,
+[data-theme="night"] .lamp,
+[data-theme="night"] .orb-ripple--night,
+[data-theme="night"] .orb-glow { display: inline; }
+[data-theme="night"] .orb { fill: #EDE3C8; }
+[data-theme="night"] .orb-disc { opacity: 0.13; }
+[data-theme="night"] .moon-lit { display: inline; }
+[data-theme="night"] .orb-glow { fill: #EDE3C8; opacity: 0.08; }
+[data-theme="night"] .orb-ripple { opacity: 0.4; }
+[data-theme="night"] .orb-ripple--night { opacity: 0.22; }
+[data-theme="night"] .mount-far { fill: #0E1428; opacity: 0.55; }
+[data-theme="night"] .mount-base { display: none; }
+[data-theme="night"] .mount-near { fill: #090E1E; opacity: 0.55; }
+[data-theme="night"] .lamp { animation: lamp 3.5s ease-in-out infinite alternate; }
+
+/* Switching between day and night dissolves slowly instead of snapping. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.65s;
+    animation-timing-function: ease-in-out;
 }
 
-.booklist {
-    text-align: center;
+@keyframes lamp {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
 }
 
-.booklist p,
-.booklist p1 {
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
-}
+[data-theme="night"] .band--about { background: linear-gradient(#1A2138, #1C2440); }
+[data-theme="night"] .band--experience { background: linear-gradient(#1C2440, #1E2747); }
+[data-theme="night"] .band--projects { background: linear-gradient(#1E2747, #222A4C); --ink-muted: #B9BDCC; }
+[data-theme="night"] .sunset { background: linear-gradient(#222A4C, #1E2646 60%, #121930 70%, #121930); }
+[data-theme="night"] .sunset .band-day { display: none; }
+[data-theme="night"] .sunset .band-night { display: block; }
+[data-theme="night"] .band--photos { background: linear-gradient(#121930, #10172B); }
+[data-theme="night"] .photo-item { background: #1A2138; }
+[data-theme="night"] .band--notes { background: linear-gradient(#10172B, #0E1426); }
+[data-theme="night"] .contact { background: #0E1426; }
 
-footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    text-align: center;
-    padding: 1rem 0;
-    font-size: 0.7rem;
-    color: #d0d0d0;
-    font-family: 'Urbanist', sans-serif;
-    font-weight: 400;
+@media (prefers-reduced-motion: reduce) {
+    [data-theme="night"] .lamp { animation: none; }
 }
-
-/* pulse */
-@keyframes pulse {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.2);
-    }
-  }
-  
-  .pulse:hover {
-    margin-top: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--colora);
-    animation: pulse 1s infinite ease-in-out;
-  }
