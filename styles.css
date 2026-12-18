@@ -618,9 +618,21 @@ body.lightbox-open {
     flex: none;
 }
 
-.copyright {
+/* 一帆风顺, "smooth sailing": a brush sign-off at the end of the voyage. */
+.farewell {
     margin: auto 0 0;
-    padding-top: 120px;
+    padding-top: 112px;
+    font-family: var(--brush);
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 0.32em;
+    margin-right: -0.32em; /* keep the spaced characters centred */
+    color: #EDE6D6;
+    opacity: 0.72;
+}
+
+.copyright {
+    margin: 10px 0 0;
     font-size: 14px;
     font-style: italic;
     color: var(--ink-muted);
