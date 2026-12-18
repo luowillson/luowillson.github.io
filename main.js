@@ -185,6 +185,20 @@ var Sky = (function () {
         if (glint) glint.setAttribute('transform', 'translate(' + (x - 980) + ' 0)');
     }
 
+    // The scene is cropped at the sides on narrow screens ("slice"), which
+    // would hide the sun and moon off to the right. Pull them towards the
+    // centre just enough to stay in view; wide screens are left untouched.
+    function fitX(x, r) {
+        if (!hero) return x;
+        var w = hero.clientWidth, h = hero.clientHeight;
+        var k = Math.max(w / 1280, h / 800);
+        var half = w / k / 2;                    // visible half-width, in viewBox units
+        var room = half - r - 28;                // keep a little sky beside the orb
+        var reach = 1160 + 50 - 640 - 50;        // furthest the sun ever sits from centre
+        var s = Math.min(1, Math.max(0, room / reach));
+        return 640 + (x - 640) * s;
+    }
+
     function place() {
         if (!sun) return;
         var now = new Date();
@@ -193,15 +207,18 @@ var Sky = (function () {
         phaseMoons(f);
 
         if (root.getAttribute('data-theme') === 'night') {
-            sun.setAttribute('cx', 980); sun.setAttribute('cy', 330); sun.setAttribute('r', 46);
+            var mx = +fitX(980, 46).toFixed(1);
+            sun.setAttribute('cx', mx); sun.setAttribute('cy', 330); sun.setAttribute('r', 46);
             sun.style.fill = '';
-            glow.setAttribute('cx', 980); glow.setAttribute('cy', 330);
+            glow.setAttribute('cx', mx); glow.setAttribute('cy', 330);
             glow.style.opacity = (0.03 + 0.07 * lightness).toFixed(3);
-            if (heroMoon) heroMoon.setAttribute('d', litPath(980, 330, 46, f));
+            if (heroMoon) heroMoon.setAttribute('d', litPath(mx, 330, 46, f));
             if (glint) glint.style.opacity = (0.35 + 0.65 * lightness).toFixed(2);
-            moveGlint(980);
+            moveGlint(mx);
         } else {
             var s = sunFor(now);
+            if (fitX(1160, s.r) < 1160) s.y = Math.max(s.y, 330);   // phones: stay below the hero text, like the moon
+            s.x = fitX(s.x, s.r);
             sun.setAttribute('cx', s.x.toFixed(1));
             sun.setAttribute('cy', s.y.toFixed(1));
             sun.setAttribute('r', s.r.toFixed(1));
@@ -231,7 +248,7 @@ var Sky = (function () {
 
     place();
     pivot();
-    window.addEventListener('resize', pivot);
+    window.addEventListener('resize', function () { pivot(); place(); });
     setInterval(place, 5 * 60 * 1000);   // the sun keeps moving if the tab stays open
     return { place: place };
 })();
